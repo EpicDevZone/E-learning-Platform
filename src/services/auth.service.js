@@ -29,7 +29,7 @@ const login = async (data) => {
   return {
     _id: user._id,
     name: user.name,
-    addrress: user.address,
+    address: user.address,
     phone: user.phone,
     email: user.email,
     roles: user.roles,
@@ -37,4 +37,24 @@ const login = async (data) => {
     profileImageUrl: user?.profileImageUrl,
   };
 };
-export default { login };
+
+const register = async (data) => {
+  const hashedPassword = await bcrypt.hash(data.password, 12);
+  const user = await userModel.create({
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+    password: hashedPassword,
+    address: data.address,
+  });
+
+  return {
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone,
+    roles: user.roles,
+    profileImageUrl: user?.profileImageUrl,
+  };
+};
+export default { login, register };

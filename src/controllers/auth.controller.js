@@ -29,8 +29,17 @@ const login = async (req, res) => {
   }
 };
 
+//!register controller
+const register = async (req, res) => {
+    console.log("Hello");
+  try {
+    const user = await authService.register(req.body);
+    res.status(201).json({ message: "User registerd successfully", user });
+  } catch (error) {
+    res.status(error.status || 400).json({
+      error: error.message,
+    });
+  }
+};
 
-
-
-
-export default { login };
+export default { login, register };
