@@ -1,8 +1,10 @@
 import express from "express";
 import authController from "../controllers/auth.controller.js";
+import validate from "../middlewares/validator.middleware.js";
+import { loginSchema } from "../libs/schema/auth.schema.js";
 
 const router = express.Router();
 
-router.post("/login", authController.login);
+router.post("/login", validate(loginSchema), authController.login);
 
 export default router;
