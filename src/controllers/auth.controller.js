@@ -31,7 +31,6 @@ const login = async (req, res) => {
 
 //!register controller
 const register = async (req, res) => {
-    console.log("Hello");
   try {
     const user = await authService.register(req.body);
     res.status(201).json({ message: "User registerd successfully", user });
@@ -42,4 +41,10 @@ const register = async (req, res) => {
   }
 };
 
-export default { login, register };
+//! logged out controller
+const logout = async (req, res) => {
+  res.clearCookie("token");
+  res.status(200).json({ message: "User logged out successfully" });
+};
+
+export default { login, register, logout };

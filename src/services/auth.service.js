@@ -57,4 +57,6 @@ const register = async (data) => {
     profileImageUrl: user?.profileImageUrl,
   };
 };
+
+ 
 export default { login, register };
